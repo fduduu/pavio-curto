@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Pavio Curto</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:"Trebuchet MS",sans-serif}
+body{background:#1d2b45;color:#fff;min-height:100dvh;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+section{display:none;padding:12px;max-width:640px;margin:auto}section.on{display:block}
+h1{font-size:44px;color:#ffb02e;text-shadow:0 4px #a33;margin:24px}
+input,select,button{font-size:17px;padding:10px 14px;margin:5px;border-radius:8px;border:2px solid #0006}
+button{background:#ffb02e;color:#222;font-weight:bold;cursor:pointer}button:disabled{opacity:.4}
+#qr{display:inline-block;background:#fff;padding:10px;margin:8px}
+#hud{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;background:#777f8c;padding:5px;border-radius:6px;font-size:13px}
+#hud div{background:#222c;padding:4px 7px;border-radius:5px;border-bottom:4px solid}
+canvas{width:min(100%,calc((100dvh - 250px)*1.154));min-width:260px;display:block;margin:6px auto}
+#pad{display:none;justify-content:space-between;align-items:center;user-select:none}
+#dp{width:150px;height:150px;border-radius:50%;background:#fff2;position:relative;touch-action:none;font-size:30px}
+#dp i{position:absolute;font-style:normal}
+#pad button{width:76px;height:76px;border-radius:50%;font-size:30px;touch-action:none}
+@media(pointer:coarse){#pad{display:flex}}
+@media(pointer:coarse) and (orientation:landscape){canvas{width:min(calc(100vw - 340px),calc((100dvh - 70px)*1.154))}#pad{position:fixed;left:8px;right:8px;bottom:12px;pointer-events:none}#pad>*{pointer-events:auto}#game{max-width:none}}
+</style></head><body>
+<section id="home" class="on"><h1>💣 Pavio Curto</h1>
+<input id="name" maxlength="12" placeholder="Seu nome"><br>
+<button id="create">Criar sala</button><br>
+<input id="code" placeholder="BOMBER-1234"><button id="join">Entrar em sala</button><br>
+<select class="lv"></select><button id="solo">Treinar contra robôs</button>
+<p>PC: setas ou WASD, espaço solta a bomba, E detona.</p></section>
+<section id="lobby"><h2 id="rc"></h2><div id="qr"></div><br><button id="copy">Copiar link</button><div id="list"></div>
+<select class="lv" id="rlv"></select><br><button id="ready">Estou pronto</button><button id="start">Iniciar partida</button><button onclick="location.href=location.pathname">Sair</button></section>
+<section id="game"><div id="hud"></div><canvas width="600" height="520"></canvas><div id="msg"></div>
+<div id="after"><button id="again">Revanche</button><button id="back">Voltar</button></div>
+<div id="pad"><div id="dp"><i style="left:60px;top:8px">▲</i><i style="left:60px;bottom:8px">▼</i><i style="left:10px;top:57px">◀</i><i style="right:10px;top:57px">▶</i></div>
+<div><button id="det">⚡</button><button id="bomb">💣</button></div></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script><script src="game.js"></script></body></html>
